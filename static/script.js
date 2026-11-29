@@ -1,5 +1,5 @@
 
-// Get HTML elements
+ // Get HTML elements
 
 const micButton = document.getElementById("micButton");
 const languageSelect = document.getElementById("languageSelect");
@@ -23,7 +23,11 @@ const translations = {
         processing: "Processing...",
         ready: "I am ready to help you!",
         reply: "I have received your question.",
-        error: "Unable to recognize speech. Please try again."
+        error: "Unable to recognize speech. Please try again.",
+        empty: "No speech detected. Please speak again.",
+        serverError: "Unable to process your request. Please try again.",
+        connectionError: "Unable to connect to the server. Please try again.",
+        microphoneError: "Please allow microphone access in your browser."
     },
 
     "hi-IN": {
@@ -34,7 +38,11 @@ const translations = {
         processing: "प्रक्रिया जारी है...",
         ready: "मैं आपकी मदद के लिए तैयार हूँ!",
         reply: "मुझे आपका सवाल मिल गया है।",
-        error: "आवाज समझ नहीं आई। कृपया फिर से कोशिश करें।"
+        error: "आवाज समझ नहीं आई। कृपया फिर से कोशिश करें।",
+        empty: "कोई आवाज नहीं मिली। कृपया फिर से बोलें।",
+        serverError: "आपके सवाल का जवाब नहीं मिल पाया। कृपया फिर से कोशिश करें।",
+        connectionError: "सर्वर से संपर्क नहीं हो पाया। कृपया फिर से कोशिश करें।",
+        microphoneError: "कृपया माइक्रोफोन की अनुमति दें।"
     },
 
     "kn-IN": {
@@ -45,7 +53,11 @@ const translations = {
         processing: "ಪ್ರಕ್ರಿಯೆ ನಡೆಯುತ್ತಿದೆ...",
         ready: "ನಿಮಗೆ ಸಹಾಯ ಮಾಡಲು ನಾನು ಸಿದ್ಧನಿದ್ದೇನೆ!",
         reply: "ನಿಮ್ಮ ಪ್ರಶ್ನೆ ನನಗೆ ಬಂದಿದೆ.",
-        error: "ಧ್ವನಿಯನ್ನು ಗುರುತಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+        error: "ಧ್ವನಿಯನ್ನು ಗುರುತಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+        empty: "ಯಾವುದೇ ಧ್ವನಿ ಪತ್ತೆಯಾಗಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಮಾತನಾಡಿ.",
+        serverError: "ನಿಮ್ಮ ಪ್ರಶ್ನೆಗೆ ಉತ್ತರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+        connectionError: "ಸರ್ವರ್ ಸಂಪರ್ಕ ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+        microphoneError: "ದಯವಿಟ್ಟು ಮೈಕ್ರೋಫೋನ್ ಅನುಮತಿಯನ್ನು ನೀಡಿ."
     }
 
 };
@@ -58,8 +70,45 @@ const SpeechRecognition =
     window.webkitSpeechRecognition;
 
 let recognition;
+
 let isListening = false;
+let isProcessing = false;
+let isStarting = false;
+let receivedResult = false;
+let recognitionFailed = false;
+
 let activeLanguage = languageSelect.value;
+
+
+// Update microphone and language controls
+
+function updateControls() {
+
+    const busy = isStarting || isListening || isProcessing;
+
+    micButton.disabled = !SpeechRecognition || busy;
+    languageSelect.disabled = busy;
+    speakResponse.disabled = busy;
+
+    micButton.classList.toggle("listening", isListening);
+
+    const selected = translations[languageSelect.value];
+
+    if (isProcessing) {
+
+        voiceStatus.textContent = selected.processing;
+
+    } else if (isListening || isStarting) {
+
+        voiceStatus.textContent = selected.listening;
+
+    } else {
+
+        voiceStatus.textContent = selected.tap;
+
+    }
+
+}
 
 
 // Text-to-Speech Function
@@ -67,6 +116,10 @@ let activeLanguage = languageSelect.value;
 function speak(text, language = languageSelect.value) {
 
     if (!("speechSynthesis" in window)) {
+        return;
+    }
+
+    if (typeof text !== "string" || !text.trim()) {
         return;
     }
 
@@ -90,6 +143,7 @@ function speak(text, language = languageSelect.value) {
     }
 
     window.speechSynthesis.speak(utterance);
+
 }
 
 
@@ -106,10 +160,11 @@ languageSelect.addEventListener("change", function () {
 
     greeting.textContent = selected.greeting;
     subtitle.textContent = selected.subtitle;
-    voiceStatus.textContent = selected.tap;
     responseText.textContent = selected.ready;
 
     userText.textContent = "";
+
+    updateControls();
 
 });
 
@@ -129,106 +184,218 @@ if (SpeechRecognition) {
 
     recognition.onstart = function () {
 
+        isStarting = false;
         isListening = true;
 
-        micButton.classList.add("listening");
-
-        voiceStatus.textContent =
-            translations[activeLanguage].listening;
+        updateControls();
 
     };
 
 
     // Receive Recognized Speech
 
-    
-// Receive Recognized Speech
+    recognition.onresult = async function (event) {
 
-recognition.onresult = async function (event) {
+        // Prevent duplicate or overlapping requests
 
-    const transcript =
-        event.results[0][0].transcript;
-
-    const requestLanguage = activeLanguage;
-
-    userText.textContent = transcript;
-
-    voiceStatus.textContent =
-        translations[requestLanguage].processing;
-
-    responseText.textContent =
-        translations[requestLanguage].processing;
-
-    try {
-
-        const response = await fetch("/api/ask", {
-
-            method: "POST",
-
-            headers: {
-                "Content-Type": "application/json"
-            },
-
-            body: JSON.stringify({
-                question: transcript,
-                language: requestLanguage
-            })
-
-        });
-
-        if (!response.ok) {
-
-            throw new Error("Backend request failed");
-
-        }
-
-        const data = await response.json();
-
-        // Ignore an outdated response if the language changed
-        if (languageSelect.value !== requestLanguage) {
+        if (isProcessing || receivedResult) {
             return;
         }
 
-        console.log("Backend response:", data);
+        const requestLanguage = activeLanguage;
+        const selected = translations[requestLanguage];
 
-        responseText.textContent = data.response;
+        // Safely collect and clean the recognized speech
 
-        speak(data.response, requestLanguage);
+        const transcript = (
+            event.results[event.resultIndex]?.[0]?.transcript || ""
+        ).trim();
 
-    } catch (error) {
+        receivedResult = true;
 
-        console.error("API error:", error);
 
-        if (languageSelect.value !== requestLanguage) {
+        // Prevent empty questions from reaching Flask
+
+        if (!transcript) {
+
+            userText.textContent = "";
+
+            responseText.textContent = selected.empty;
+
             return;
+
         }
 
-        const errors = {
-            "en-IN": "Unable to connect to the server. Please try again.",
-            "hi-IN": "सर्वर से संपर्क नहीं हो पाया। कृपया फिर से कोशिश करें।",
-            "kn-IN": "ಸರ್ವರ್ ಸಂಪರ್ಕ ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
-        };
 
-        responseText.textContent = errors[requestLanguage];
+        // Start processing
 
-    }
+        isProcessing = true;
 
-};
+        userText.textContent = transcript;
 
+        responseText.textContent = selected.processing;
+
+        updateControls();
 
 
-    // Handle Errors
+        // Set a request timeout
+
+        const controller = new AbortController();
+
+        const timeoutId = setTimeout(function () {
+
+            controller.abort();
+
+        }, 20000);
+
+
+        try {
+
+            const response = await fetch("/api/ask", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    question: transcript,
+                    language: requestLanguage
+                }),
+
+                signal: controller.signal
+
+            });
+
+
+            // Safely read the backend response
+
+            const data = await response.json().catch(function () {
+                return null;
+            });
+
+
+            // Handle invalid requests
+
+            if (response.status === 400) {
+
+                console.error("Invalid request:", data);
+
+                responseText.textContent = selected.error;
+
+                return;
+
+            }
+
+
+            // Handle other backend errors
+
+            if (!response.ok) {
+
+                console.error(
+                    "Backend error:",
+                    response.status,
+                    data
+                );
+
+                responseText.textContent = selected.serverError;
+
+                return;
+
+            }
+
+
+            // Validate backend response
+
+            if (
+                !data ||
+                typeof data.response !== "string" ||
+                !data.response.trim()
+            ) {
+
+                responseText.textContent = selected.serverError;
+
+                return;
+
+            }
+
+
+            // Ignore outdated responses
+
+            if (languageSelect.value !== requestLanguage) {
+                return;
+            }
+
+
+            // Display and speak the response
+
+            console.log("Backend response:", data);
+
+            responseText.textContent = data.response;
+
+            speak(data.response, requestLanguage);
+
+
+        } catch (error) {
+
+            console.error("API error:", error);
+
+            if (error.name === "AbortError") {
+
+                responseText.textContent = selected.serverError;
+
+            } else {
+
+                responseText.textContent = selected.connectionError;
+
+            }
+
+        } finally {
+
+            clearTimeout(timeoutId);
+
+            isProcessing = false;
+
+            updateControls();
+
+        }
+
+    };
+
+
+    // Handle Speech Recognition Errors
 
     recognition.onerror = function (event) {
 
         console.error("Speech recognition error:", event.error);
 
-        responseText.textContent =
-            translations[activeLanguage].error;
+        recognitionFailed = true;
 
-        if (event.error === "not-allowed") {
-            responseText.textContent =
-                "Please allow microphone access in your browser.";
+        const selected = translations[activeLanguage];
+
+        if (!isProcessing) {
+
+            if (
+                event.error === "not-allowed" ||
+                event.error === "service-not-allowed"
+            ) {
+
+                responseText.textContent =
+                    selected.microphoneError;
+
+            } else if (event.error === "no-speech") {
+
+                responseText.textContent =
+                    selected.empty;
+
+            } else {
+
+                responseText.textContent =
+                    selected.error;
+
+            }
+
         }
 
     };
@@ -238,15 +405,25 @@ recognition.onresult = async function (event) {
 
     recognition.onend = function () {
 
+        isStarting = false;
         isListening = false;
 
-        micButton.classList.remove("listening");
+        // Handle recognition ending without any result
 
-        voiceStatus.textContent =
-            translations[languageSelect.value].tap;
+        if (
+            !receivedResult &&
+            !recognitionFailed &&
+            !isProcessing
+        ) {
 
-        micButton.disabled = false;
-        languageSelect.disabled = false;
+            responseText.textContent =
+                translations[activeLanguage].empty;
+
+        }
+
+        // Keep microphone disabled while API is processing
+
+        updateControls();
 
     };
 
@@ -255,7 +432,7 @@ recognition.onresult = async function (event) {
 
     micButton.addEventListener("click", function () {
 
-        if (isListening) {
+        if (isStarting || isListening || isProcessing) {
             return;
         }
 
@@ -263,17 +440,36 @@ recognition.onresult = async function (event) {
 
         recognition.lang = activeLanguage;
 
+        receivedResult = false;
+        recognitionFailed = false;
+
         window.speechSynthesis?.cancel();
 
-        micButton.disabled = true;
-        languageSelect.disabled = true;
+        userText.textContent = "";
+
+        isStarting = true;
+
+        responseText.textContent =
+            translations[activeLanguage].listening;
+
+        updateControls();
 
         try {
+
             recognition.start();
+
         } catch (error) {
-            console.error(error);
-            micButton.disabled = false;
-            languageSelect.disabled = false;
+
+            console.error("Unable to start recognition:", error);
+
+            isStarting = false;
+            isListening = false;
+
+            responseText.textContent =
+                translations[activeLanguage].error;
+
+            updateControls();
+
         }
 
     });
@@ -292,8 +488,13 @@ recognition.onresult = async function (event) {
 
 speakResponse.addEventListener("click", function () {
 
-    if (!isListening) {
-        speak(responseText.textContent);
+    if (!isStarting && !isListening && !isProcessing) {
+
+        speak(
+            responseText.textContent,
+            languageSelect.value
+        );
+
     }
 
 });

@@ -1,0 +1,8 @@
+services:
+  kisanvoice:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      MANDI_API_KEY: "${MANDI_API_KEY:-}"
+      SECRET_KEY: "${SECRET_KEY:-}"
