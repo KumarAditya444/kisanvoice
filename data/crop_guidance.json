@@ -1,0 +1,146 @@
+
+{
+    "source": "General agricultural guidance",
+    "crops": {
+        "tomato": {
+            "en-IN": {
+                "soil": "Tomatoes grow well in fertile, well-drained loamy soil.",
+                "temperature": "Tomatoes generally grow well at temperatures between 20 and 30 degrees Celsius.",
+                "irrigation": "Maintain consistent soil moisture and avoid waterlogging. Drip irrigation can help conserve water.",
+                "fertilizer": "Use compost and balanced fertilizers according to soil test recommendations.",
+                "disease": "Maintain proper plant spacing, monitor plants regularly and remove infected plant material safely."
+            },
+            "hi-IN": {
+                "soil": "टमाटर की खेती के लिए उपजाऊ और अच्छी जल निकासी वाली दोमट मिट्टी उपयुक्त होती है।",
+                "temperature": "टमाटर सामान्यतः 20 से 30 डिग्री सेल्सियस तापमान में अच्छी तरह बढ़ता है।",
+                "irrigation": "मिट्टी में उचित नमी बनाए रखें और जलभराव से बचें। ड्रिप सिंचाई से पानी की बचत हो सकती है।",
+                "fertilizer": "मिट्टी की जांच के अनुसार जैविक खाद और संतुलित उर्वरकों का उपयोग करें।",
+                "disease": "पौधों के बीच उचित दूरी रखें, नियमित निरीक्षण करें और संक्रमित पौधों के हिस्सों को सुरक्षित तरीके से हटाएं।"
+            },
+            "kn-IN": {
+                "soil": "ಟೊಮೆಟೊ ಬೆಳೆಗೆ ಫಲವತ್ತಾದ ಮತ್ತು ಉತ್ತಮ ನೀರು ಬಸಿದು ಹೋಗುವ ಮಣ್ಣು ಸೂಕ್ತವಾಗಿದೆ.",
+                "temperature": "ಟೊಮೆಟೊ ಸಾಮಾನ್ಯವಾಗಿ 20 ರಿಂದ 30 ಡಿಗ್ರಿ ಸೆಲ್ಸಿಯಸ್ ತಾಪಮಾನದಲ್ಲಿ ಚೆನ್ನಾಗಿ ಬೆಳೆಯುತ್ತದೆ.",
+                "irrigation": "ಮಣ್ಣಿನಲ್ಲಿ ಸೂಕ್ತ ತೇವಾಂಶವನ್ನು ಕಾಪಾಡಿ ಮತ್ತು ನೀರು ನಿಲ್ಲದಂತೆ ನೋಡಿಕೊಳ್ಳಿ. ಹನಿ ನೀರಾವರಿಯಿಂದ ನೀರನ್ನು ಉಳಿಸಬಹುದು.",
+                "fertilizer": "ಮಣ್ಣಿನ ಪರೀಕ್ಷೆಯ ಶಿಫಾರಸುಗಳ ಪ್ರಕಾರ ಸಾವಯವ ಗೊಬ್ಬರ ಮತ್ತು ಸಮತೋಲಿತ ರಸಗೊಬ್ಬರ ಬಳಸಿ.",
+                "disease": "ಗಿಡಗಳ ನಡುವೆ ಸೂಕ್ತ ಅಂತರವಿರಲಿ, ನಿಯಮಿತವಾಗಿ ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಸೋಂಕಿತ ಭಾಗಗಳನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ತೆಗೆದುಹಾಕಿ."
+            }
+        },
+        "onion": {
+    "en-IN": {
+        "soil": "Onions grow well in fertile, well-drained loamy soil.",
+        "temperature": "Onions prefer mild growing conditions, depending on the variety and growth stage.",
+        "irrigation": "Provide regular irrigation and avoid waterlogging. Reduce irrigation as bulbs mature.",
+        "fertilizer": "Apply compost and fertilizers according to soil test recommendations.",
+        "disease": "Practice crop rotation, maintain proper drainage and monitor plants for disease symptoms."
+    },
+    "hi-IN": {
+        "soil": "प्याज की खेती के लिए उपजाऊ और अच्छी जल निकासी वाली दोमट मिट्टी उपयुक्त है।",
+        "temperature": "प्याज के लिए किस्म और विकास अवस्था के अनुसार हल्का मौसम उपयुक्त होता है।",
+        "irrigation": "नियमित सिंचाई करें और जलभराव से बचें। प्याज के पकने पर सिंचाई कम करें।",
+        "fertilizer": "मिट्टी की जांच के अनुसार खाद और उर्वरकों का उपयोग करें।",
+        "disease": "फसल चक्र अपनाएं, उचित जल निकासी रखें और रोग के लक्षणों की जांच करें।"
+    },
+    "kn-IN": {
+        "soil": "ಈರುಳ್ಳಿ ಬೆಳೆಗೆ ಫಲವತ್ತಾದ ಮತ್ತು ಉತ್ತಮ ನೀರು ಬಸಿದು ಹೋಗುವ ಮಣ್ಣು ಸೂಕ್ತವಾಗಿದೆ.",
+        "temperature": "ಈರುಳ್ಳಿ ಬೆಳೆಗೆ ತಳಿ ಮತ್ತು ಬೆಳವಣಿಗೆಯ ಹಂತಕ್ಕೆ ಅನುಗುಣವಾಗಿ ಹಿತವಾದ ಹವಾಮಾನ ಸೂಕ್ತವಾಗಿದೆ.",
+        "irrigation": "ನಿಯಮಿತವಾಗಿ ನೀರಾವರಿ ಮಾಡಿ. ನೀರು ನಿಲ್ಲದಂತೆ ನೋಡಿಕೊಳ್ಳಿ. ಗೆಡ್ಡೆಗಳು ಮಾಗುವಾಗ ನೀರಾವರಿ ಕಡಿಮೆ ಮಾಡಿ.",
+        "fertilizer": "ಮಣ್ಣಿನ ಪರೀಕ್ಷೆಯ ಶಿಫಾರಸಿನಂತೆ ಗೊಬ್ಬರ ಬಳಸಿ.",
+        "disease": "ಬೆಳೆ ಪರಿವರ್ತನೆ ಅನುಸರಿಸಿ ಮತ್ತು ರೋಗದ ಲಕ್ಷಣಗಳನ್ನು ನಿಯಮಿತವಾಗಿ ಪರಿಶೀಲಿಸಿ."
+    }
+},
+"potato": {
+    "en-IN": {
+        "soil": "Potatoes prefer loose, fertile and well-drained sandy loam soil.",
+        "temperature": "Potatoes generally prefer cool growing conditions.",
+        "irrigation": "Maintain consistent soil moisture, especially during tuber formation, and avoid waterlogging.",
+        "fertilizer": "Use organic manure and balanced nutrients based on soil testing.",
+        "disease": "Use healthy seed potatoes, practice crop rotation and monitor for blight symptoms."
+    },
+    "hi-IN": {
+        "soil": "आलू की खेती के लिए भुरभुरी, उपजाऊ और अच्छी जल निकासी वाली बलुई दोमट मिट्टी उपयुक्त है।",
+        "temperature": "आलू की खेती के लिए सामान्यतः ठंडा मौसम उपयुक्त होता है।",
+        "irrigation": "विशेषकर कंद बनने के समय मिट्टी में नमी बनाए रखें और जलभराव से बचें।",
+        "fertilizer": "मिट्टी की जांच के अनुसार जैविक खाद और संतुलित पोषक तत्वों का उपयोग करें।",
+        "disease": "स्वस्थ बीज आलू का उपयोग करें, फसल चक्र अपनाएं और झुलसा रोग के लक्षणों की जांच करें।"
+    },
+    "kn-IN": {
+        "soil": "ಆಲೂಗಡ್ಡೆಗೆ ಸಡಿಲವಾದ, ಫಲವತ್ತಾದ ಮತ್ತು ಉತ್ತಮ ನೀರು ಬಸಿದು ಹೋಗುವ ಮರಳು ಮಿಶ್ರಿತ ಮಣ್ಣು ಸೂಕ್ತವಾಗಿದೆ.",
+        "temperature": "ಆಲೂಗಡ್ಡೆ ಬೆಳೆಗೆ ಸಾಮಾನ್ಯವಾಗಿ ತಂಪಾದ ಹವಾಮಾನ ಸೂಕ್ತವಾಗಿದೆ.",
+        "irrigation": "ಗೆಡ್ಡೆಗಳು ರೂಪುಗೊಳ್ಳುವ ಸಮಯದಲ್ಲಿ ಮಣ್ಣಿನ ತೇವಾಂಶ ಕಾಪಾಡಿ ಮತ್ತು ನೀರು ನಿಲ್ಲದಂತೆ ನೋಡಿಕೊಳ್ಳಿ.",
+        "fertilizer": "ಮಣ್ಣಿನ ಪರೀಕ್ಷೆಯ ಆಧಾರದ ಮೇಲೆ ಸಾವಯವ ಗೊಬ್ಬರ ಮತ್ತು ಸಮತೋಲಿತ ಪೋಷಕಾಂಶಗಳನ್ನು ಬಳಸಿ.",
+        "disease": "ಆರೋಗ್ಯಕರ ಬೀಜ ಆಲೂಗಡ್ಡೆ ಬಳಸಿ, ಬೆಳೆ ಪರಿವರ್ತನೆ ಅನುಸರಿಸಿ ಮತ್ತು ರೋಗದ ಲಕ್ಷಣಗಳನ್ನು ಪರಿಶೀಲಿಸಿ."
+    }
+},
+"wheat": {
+    "en-IN": {
+        "soil": "Wheat grows well in fertile, well-drained loamy soil.",
+        "temperature": "Wheat generally prefers cool conditions during early growth and warmer, dry conditions during maturity.",
+        "irrigation": "Provide adequate moisture during important growth stages, especially crown root initiation and flowering.",
+        "fertilizer": "Apply balanced nutrients according to soil test and local agricultural recommendations.",
+        "disease": "Use suitable resistant varieties and regularly monitor the crop for rust and other diseases."
+    },
+    "hi-IN": {
+        "soil": "गेहूं की खेती के लिए उपजाऊ और अच्छी जल निकासी वाली दोमट मिट्टी उपयुक्त है।",
+        "temperature": "गेहूं को शुरुआती विकास में ठंडा और पकने के समय गर्म तथा शुष्क मौसम पसंद होता है।",
+        "irrigation": "जड़ बनने और फूल आने जैसी महत्वपूर्ण अवस्थाओं में पर्याप्त नमी बनाए रखें।",
+        "fertilizer": "मिट्टी की जांच और स्थानीय कृषि सलाह के अनुसार संतुलित उर्वरक डालें।",
+        "disease": "रोग प्रतिरोधी किस्मों का उपयोग करें और रतुआ रोग के लक्षणों की नियमित जांच करें।"
+    },
+    "kn-IN": {
+        "soil": "ಗೋಧಿ ಬೆಳೆಗೆ ಫಲವತ್ತಾದ ಮತ್ತು ಉತ್ತಮ ನೀರು ಬಸಿದು ಹೋಗುವ ಮಣ್ಣು ಸೂಕ್ತವಾಗಿದೆ.",
+        "temperature": "ಗೋಧಿಗೆ ಆರಂಭಿಕ ಬೆಳವಣಿಗೆಯಲ್ಲಿ ತಂಪಾದ ಮತ್ತು ಮಾಗುವ ಸಮಯದಲ್ಲಿ ಬೆಚ್ಚಗಿನ ಒಣ ಹವಾಮಾನ ಸೂಕ್ತವಾಗಿದೆ.",
+        "irrigation": "ಬೇರುಗಳು ಬೆಳೆಯುವ ಮತ್ತು ಹೂ ಬಿಡುವ ಹಂತಗಳಲ್ಲಿ ಸಾಕಷ್ಟು ತೇವಾಂಶ ಒದಗಿಸಿ.",
+        "fertilizer": "ಮಣ್ಣಿನ ಪರೀಕ್ಷೆ ಮತ್ತು ಸ್ಥಳೀಯ ಕೃಷಿ ಸಲಹೆಯ ಪ್ರಕಾರ ಸಮತೋಲಿತ ಗೊಬ್ಬರ ಬಳಸಿ.",
+        "disease": "ರೋಗ ನಿರೋಧಕ ತಳಿಗಳನ್ನು ಬಳಸಿ ಮತ್ತು ತುಕ್ಕು ರೋಗದ ಲಕ್ಷಣಗಳನ್ನು ಪರಿಶೀಲಿಸಿ."
+    }
+},
+"rice": {
+    "en-IN": {
+        "soil": "Lowland rice grows well in fertile soils with good water retention.",
+        "temperature": "Rice generally prefers warm growing conditions.",
+        "irrigation": "Manage water according to the cultivation method and growth stage. Avoid unnecessary water use.",
+        "fertilizer": "Apply balanced nutrients according to soil testing and local recommendations.",
+        "disease": "Use healthy seeds, suitable resistant varieties and monitor for blast disease and pests."
+    },
+    "hi-IN": {
+        "soil": "निचले खेतों में धान की खेती के लिए उपजाऊ और पानी रोकने वाली मिट्टी उपयुक्त होती है।",
+        "temperature": "धान की खेती के लिए सामान्यतः गर्म मौसम उपयुक्त होता है।",
+        "irrigation": "खेती की विधि और फसल की अवस्था के अनुसार पानी का प्रबंधन करें। पानी की बर्बादी से बचें।",
+        "fertilizer": "मिट्टी की जांच और स्थानीय सलाह के अनुसार संतुलित उर्वरकों का उपयोग करें।",
+        "disease": "स्वस्थ बीज और रोग प्रतिरोधी किस्मों का उपयोग करें। ब्लास्ट रोग और कीटों की जांच करें।"
+    },
+    "kn-IN": {
+        "soil": "ತಗ್ಗು ಪ್ರದೇಶದ ಭತ್ತದ ಬೆಳೆಗೆ ನೀರನ್ನು ಹಿಡಿದಿಟ್ಟುಕೊಳ್ಳುವ ಫಲವತ್ತಾದ ಮಣ್ಣು ಸೂಕ್ತವಾಗಿದೆ.",
+        "temperature": "ಭತ್ತದ ಬೆಳೆಗೆ ಸಾಮಾನ್ಯವಾಗಿ ಬೆಚ್ಚಗಿನ ಹವಾಮಾನ ಸೂಕ್ತವಾಗಿದೆ.",
+        "irrigation": "ಕೃಷಿ ವಿಧಾನ ಮತ್ತು ಬೆಳವಣಿಗೆಯ ಹಂತಕ್ಕೆ ಅನುಗುಣವಾಗಿ ನೀರನ್ನು ನಿರ್ವಹಿಸಿ. ನೀರಿನ ವ್ಯರ್ಥ ಬಳಕೆ ತಪ್ಪಿಸಿ.",
+        "fertilizer": "ಮಣ್ಣಿನ ಪರೀಕ್ಷೆ ಮತ್ತು ಸ್ಥಳೀಯ ಶಿಫಾರಸುಗಳ ಪ್ರಕಾರ ಸಮತೋಲಿತ ಗೊಬ್ಬರ ಬಳಸಿ.",
+        "disease": "ಆರೋಗ್ಯಕರ ಬೀಜ ಮತ್ತು ರೋಗ ನಿರೋಧಕ ತಳಿಗಳನ್ನು ಬಳಸಿ. ರೋಗ ಮತ್ತು ಕೀಟಗಳ ಲಕ್ಷಣಗಳನ್ನು ಪರಿಶೀಲಿಸಿ."
+    }
+},
+"maize": {
+    "en-IN": {
+        "soil": "Maize grows well in fertile, well-drained loamy soil.",
+        "temperature": "Maize generally prefers warm conditions and adequate sunlight.",
+        "irrigation": "Maintain adequate moisture, especially during tasseling, silking and grain formation. Avoid waterlogging.",
+        "fertilizer": "Use balanced fertilizers according to soil testing and local recommendations.",
+        "disease": "Practice crop rotation and monitor regularly for leaf diseases and fall armyworm."
+    },
+    "hi-IN": {
+        "soil": "मक्का की खेती के लिए उपजाऊ और अच्छी जल निकासी वाली दोमट मिट्टी उपयुक्त है।",
+        "temperature": "मक्का की खेती के लिए गर्म मौसम और पर्याप्त धूप उपयुक्त होती है।",
+        "irrigation": "फूल आने और दाना बनने के समय पर्याप्त नमी बनाए रखें। जलभराव से बचें।",
+        "fertilizer": "मिट्टी की जांच और स्थानीय सलाह के अनुसार संतुलित उर्वरकों का उपयोग करें।",
+        "disease": "फसल चक्र अपनाएं और पत्तियों के रोगों तथा फॉल आर्मीवर्म की नियमित जांच करें।"
+    },
+    "kn-IN": {
+        "soil": "ಮೆಕ್ಕೆಜೋಳ ಬೆಳೆಗೆ ಫಲವತ್ತಾದ ಮತ್ತು ಉತ್ತಮ ನೀರು ಬಸಿದು ಹೋಗುವ ಮಣ್ಣು ಸೂಕ್ತವಾಗಿದೆ.",
+        "temperature": "ಮೆಕ್ಕೆಜೋಳಕ್ಕೆ ಬೆಚ್ಚಗಿನ ಹವಾಮಾನ ಮತ್ತು ಸಾಕಷ್ಟು ಸೂರ್ಯನ ಬೆಳಕು ಸೂಕ್ತವಾಗಿದೆ.",
+        "irrigation": "ಹೂ ಬಿಡುವ ಮತ್ತು ಕಾಳು ರೂಪುಗೊಳ್ಳುವ ಸಮಯದಲ್ಲಿ ಸಾಕಷ್ಟು ತೇವಾಂಶ ಕಾಪಾಡಿ. ನೀರು ನಿಲ್ಲದಂತೆ ನೋಡಿಕೊಳ್ಳಿ.",
+        "fertilizer": "ಮಣ್ಣಿನ ಪರೀಕ್ಷೆ ಮತ್ತು ಸ್ಥಳೀಯ ಸಲಹೆಯ ಪ್ರಕಾರ ಸಮತೋಲಿತ ಗೊಬ್ಬರ ಬಳಸಿ.",
+        "disease": "ಬೆಳೆ ಪರಿವರ್ತನೆ ಅನುಸರಿಸಿ ಮತ್ತು ಎಲೆ ರೋಗಗಳು ಹಾಗೂ ಫಾಲ್ ಆರ್ಮಿವರ್ಮ್ ಕೀಟವನ್ನು ನಿಯಮಿತವಾಗಿ ಪರಿಶೀಲಿಸಿ."
+    }
+}
+    }
+}
+
+
